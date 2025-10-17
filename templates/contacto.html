@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="contact-section">
+  <div class="contact-container">
+    
+    <!-- Formulario -->
+    <div class="contact-form">
+      <h2>Contáctanos</h2>
+      <form action="{{ url_for('contacto') }}" method="post">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <input type="tel" name="telefono" placeholder="Número de teléfono">
+        <textarea name="mensaje" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+
+    <!-- Imagen -->
+    <div class="contact-image">
+      <img src="{{ url_for('static', filename='img/contacto.png') }}" alt="Contacto AprendiKids">
+    </div>
+  </div>
+</section>
+{% endblock %}

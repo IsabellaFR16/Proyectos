@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="about-container">
+  <div class="about-text">
+    <h2>Acerca de la página</h2>
+    <p>
+      Esta página fue creada con el propósito de apoyar a niños, niñas y jóvenes 
+      que desean seguir aprendiendo desde casa, aun cuando no siempre cuentan con 
+      todos los recursos. Aquí los padres y madres encuentran un espacio donde sus 
+      hijos pueden avanzar en su aprendizaje de forma virtual, complementando lo que
+      ven en la escuela y reforzando sus conocimientos a su propio ritmo.
+    </p>
+    <p>
+      Nuestro objetivo es ofrecer materiales accesibles y actividades educativas 
+      que motiven a los estudiantes a estudiar, crecer y desarrollar sus habilidades, 
+      sin importar las circunstancias. Creemos que la educación debe estar al alcance de todos,
+      y por eso trabajamos para brindar herramientas prácticas que apoyen tanto en el colegio 
+      como en el hogar.
+    </p>
+  </div>
+
+  <div class="about-image">
+    <img src="{{ url_for('static', filename='img/nino-estudiando.jpg') }}" alt="imagen">
+  </div>
+</div>
+
+{% endblock %}

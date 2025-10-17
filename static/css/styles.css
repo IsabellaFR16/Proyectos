@@ -1,0 +1,731 @@
+/* Footer */
+footer {
+    background: #333;
+    color: #fff;
+    padding: 40px 20px;
+    margin-top: 40px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-section h3 {
+    margin-bottom: 15px;
+    color: #f4b400;
+}
+
+.footer-section p, .footer-section ul, .footer-section li, .footer-section a {
+    color: #ccc;
+    font-size: 14px;
+    text-decoration: none;
+    list-style: none;
+}
+
+.footer-section ul {
+    padding: 0;
+}
+
+.footer-section a:hover {
+    color: #fff;
+}
+
+.footer-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-section input {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.footer-section button {
+    background: #f4b400;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.footer-section button:hover {
+    background: #ffda79;
+}
+
+/* Social media */
+.footer-social {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.footer-social a {
+    margin: 0 10px;
+    font-size: 18px;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    color: #f4b400;
+}
+
+/* Bottom */
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #555;
+    padding-top: 10px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+
+/* Contacto */
+.contact-section {
+    padding: 50px 20px;
+    background: #ffffff;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-form h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-bottom: 2px solid #d6d6d6;
+    font-size: 14px;
+    background: transparent;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #4caf50;
+}
+
+.contact-form button {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: #45a049;
+}
+
+.contact-image img {
+    max-width: 100%;
+}
+
+
+.flash-messages {
+    text-align: center;
+    margin: 15px 0;
+}
+.flash-messages p {
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.flash-messages .success {
+    background: #d4edda;
+    color: #155724;
+}
+.flash-messages .danger {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/*progeso*/
+
+.progreso-section {
+    padding: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .progreso-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  
+  .progreso-texto {
+    max-width: 500px;
+  }
+  
+  .progreso-texto h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+  
+  .progreso-texto p {
+    margin-bottom: 20px;
+    color: #555;
+  }
+  
+  .progreso-texto form {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .progreso-texto input {
+    padding: 10px;
+    flex: 1;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .progreso-texto button {
+    background: #ffcc00;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .progreso-texto button:hover {
+    background: #ffb700;
+  }
+  
+  .progreso-img img {
+    max-width: 300px;
+  }
+  
+
+  /* ==== Estilos Comentarios ==== */
+.comentario-card {
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.comentario-card:hover {
+    transform: scale(1.01);
+}
+
+.comentario-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.comentario-header strong {
+    color: #333;
+    margin-right: 10px;
+}
+
+.comentario-fecha {
+    font-size: 12px;
+    color: #888;
+}
+
+.comentario-texto {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.comentario-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.comentario-actions button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    transition: color 0.2s;
+}
+
+.comentario-actions button:hover {
+    color: #ff0050; /* estilo tipo TikTok */
+}
+
+.respuesta {
+    margin-left: 25px;
+    border-left: 2px solid #eee;
+    padding-left: 10px;
+    margin-top: 10px;
+}
+
+/* Formulario de comentarios */
+#comentario-form textarea {
+    width: 100%;
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    resize: none;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+#comentario-form input, #comentario-form button {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+#comentario-form button {
+    background: #ff0050;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#comentario-form button:hover {
+    background: #e60045;
+}
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #6dd5fa, #2980b9);
+    color: white;
+  }
+  .hero .logo {
+    width: 120px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 2.5em;
+  }
+  .hero .highlight {
+    color: #ffeb3b;
+  }
+  .hero .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 20px;
+    background: #ff9800;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+  }
+  
+  /* Materias */
+  .materias {
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .materias h2 {
+    margin-bottom: 20px;
+  }
+  .materias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  .materia-card {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  }
+  .materia-card h3 {
+    margin-bottom: 10px;
+  }
+  .materia-card .btn {
+    background: #2980b9;
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  
+  /* ==== comentario ==== */
+  body {
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    margin: 20px;
+}
+
+header {
+    background: #4CAF50;
+    padding: 10px;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.comentario-card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+.comentario-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #555;
+}
+
+.comentario-texto {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.comentario-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.respuesta {
+    background: #f1f1f1;
+    margin: 10px 0 0 20px;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+
+/**/
+.flash-messages {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+.flash-messages p {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Verde para éxito */
+.flash-messages .success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* Rojo para error */
+.flash-messages .error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Amarillo para warning */
+.flash-messages .warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+/* Hero Section */
+.hero {
+  background: url("../img/hero-bg.jpg.jpeg") center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  color: white;
+}
+
+.hero-overlay {
+  background: rgba(0,0,0,0.5);
+  padding: 40px;
+  border-radius: 15px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.resaltado {
+  color: #FFD600;
+}
+
+.btn-hero {
+  background: #FFB300;
+  color: #000;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 15px;
+}
+
+/* Materias Section */
+.materias {
+  padding: 50px 20px;
+  background: #f9f9f9;
+}
+
+.materias .titulo {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.materias-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+  gap: 20px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  text-align: center;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+/* Colores personalizados */
+.mate { background: #FFC107; }
+.esp { background: #E53935; }
+.ing { background: #1E88E5; }
+.soc { background: #C62828; }
+.nat { background: #43A047; }
+.otros { background: #6D4C41; }
+
+.card {
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+}
+
+.card img {
+  width: 100%;
+  margin-bottom: 30px;
+  object-fit: cover;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+
+/* --- Estilos generales --- */
+header {
+  background: #4CAF50;
+  padding: 10px 20px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  color: white;
+  font-weight: bold;
+}
+
+.logo img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+/* Barra normal*/
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* --- Estilo botón hamburguesa --- */
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .materias-grid {
+    grid-template-columns: 1fr; 
+  }
+}
+
+
+/* --- Responsivo --- */
+@media (max-width: 768px) {
+  nav ul {
+    display: none; 
+    flex-direction: column;
+    background: #4CAF50;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  nav ul.show {
+    display: flex; 
+  }
+
+  .menu-toggle {
+    display: block; 
+  }
+}
+
+
+
+
+
+.btn-actividades {
+  display: inline-block;
+  background: #FF9800;
+  color: #fff;
+  padding: 10px 20px;
+  margin: 20px 0;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.btn-actividades:hover {
+  background: #e68900;
+}
+
+.video-container {
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+.actividad-card {
+  background: #ffe082;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  text-align: left;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+.actividad-card h3 {
+  margin-bottom: 10px;
+}
+.actividad-card button {
+  background: #ff9800;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.actividad-card button:hover {
+  background: #e68900;
+}
+
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 20px;
+}
+
+.about-text {
+  flex: 1;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.about-text h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.about-image {
+  flex: 1;
+  text-align: center;
+}
+
+.about-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-text {
+    font-size: 16px;
+  }
+
+  .about-text h2 {
+    font-size: 24px;
+  }
+}
+
+
+/*  LAS IMAGENES DE MATERIA */
+.mascota img {
+  width: 120px;     /* cambia el tamaño */
+  height: auto;     /* mantiene proporción */
+}
+
+

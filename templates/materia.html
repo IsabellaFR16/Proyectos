@@ -1,0 +1,476 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="materias">
+  <h2 class="titulo">Videos de {{ request.view_args.materia|capitalize }}</h2>
+
+  <!-- <button onclick="mostrarActividades()" class="btn-actividades">
+    🎯 Realizar actividades
+  </button> -->
+
+
+  {% if videos %}
+  <div class="materias-grid">
+    <!-- contador para condicionar actividades -->
+    {% set ns = namespace(contador=0) %}
+    {% for video in videos %}
+    <div>
+
+
+      <div class="card mate">
+        <div class="video-wrapper">
+          <iframe width="100%" height="250" src="{{ video }}" title="Video de {{ request.view_args.materia }}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <!-- condicion para mostrar actividad segun el contador -->
+        <!----NIVEL 1:SUMAR-->
+        {% if ns.contador==0 %}
+        <div>
+          <button onclick="mostrarActividades()" class="btn-actividades">
+            🎯 Realizar actividades de sumar
+          </button>
+
+          <section class="matematica">
+            <h2 class="titulo">Nivel 1 - Matemática 🦉✨</h2>
+            <p style="text-align:center; margin-bottom:20px;">
+              ¡Hola! Soy <strong>Profe Búho</strong> 🦉 y te ayudaré a practicar <b>sumas fáciles</b>.
+              ¡Responde bien para ganar ⭐ estrellas!
+            </p>
+
+
+            <div class="progress-bar">
+              <div id="progress"></div>
+            </div>
+
+
+            <div class="mascota">
+              <img id="mascota-img" src="{{ url_for('static', filename='img/buho_feliz.png') }}" alt="Búho Profe">
+            </div>
+
+            <div id="actividad-card" class="ejercicio-card">
+              <h3 id="pregunta-actividad"></h3>
+              <input type="number" id="respuesta" placeholder="Escribe tu respuesta">
+              <button onclick="verificarActividad()">Comprobar ✅</button>
+              <p id="feedback-actividad"></p>
+            </div>
+
+
+            <div id="quiz-card" class="ejercicio-card" style="display:none;">
+              <h3 id="pregunta-quiz"></h3>
+              <div id="opciones" class="opciones"></div>
+              <p id="feedback-quiz"></p>
+            </div>
+
+
+            <div id="final-card" class="ejercicio-card" style="display:none;">
+              <h3 id="mensaje-final"></h3>
+              <button onclick="reiniciar('actividad')" class="btn-next">🔁 Repetir Actividad</button>
+              <button onclick="reiniciar('quiz')" class="btn-next">❓ Hacer Quiz</button>
+            </div>
+          </section>
+        </div>
+        {%endif%}
+        {% set ns.contador = ns.contador + 1 %}
+      </div>
+
+      <!-- siguiente seccion aqui -->
+
+      <div>
+        {% if ns.contador==1 %}
+        <div>
+          <button onclick="mostrarActividadesresta()" class="btn-actividades">
+            Realizar actividades de restar
+          </button>
+
+          <section class="matematica">
+            <h2 class="titulo">Nivel 2 - Restar🦉✨</h2>
+            <p style="text-align:center; margin-bottom:20px;">
+              ¡Hola! <strong></strong> 🦉 te ayudaré a practicar <b>restar fáciles y asi para pasa a siguientes nivel
+              </b>.
+            </p>
+            <div class="progress-bar">
+              <div id="progress"></div>
+            </div>
+
+
+
+
+            <div class="mascota">
+              <img id="mascota-img" src="{{ url_for('static', filename='img/buho_feliz.png') }}" alt="Búho Profe">
+            </div>
+
+            <div id="actividad-card" class="ejercicio-card">
+              <h3 id="pregunta-actividad"></h3>
+              <input type="number" id="respuesta" placeholder="Escribe tu respuesta">
+              <button onclick="verificarActividad()">Comprobar ✅</button>
+              <p id="feedback-actividad"></p>
+            </div>
+
+            <div id="quiz-card" class="ejercicio-card" style="display:none;">
+              <h3 id="pregunta-quiz"></h3>
+              <div id="opciones" class="opciones"></div>
+              <p id="feedback-quiz"></p>
+            </div>
+
+            <div id="final-card" class="ejercicio-card" style="display:none;">
+              <h3 id="mensaje-final"></h3>
+              <button onclick="reiniciar('actividad')" class="btn-next">🔁 Repetir Actividad</button>
+              <button onclick="reiniciar('quiz')" class="btn-next">❓ Hacer Quiz</button>
+            </div>
+            {%endif%}
+            {% set ns.contador = ns.contador + 1 %}
+        </div>
+
+
+
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>No hay videos disponibles por el momento.</p>
+    {% endif %}
+  </div>
+</section>
+<!-- 
+<section class="matematica">
+  <h2 class="titulo">Nivel 1 - Matemática 🦉✨</h2>
+  <p style="text-align:center; margin-bottom:20px;">
+    ¡Hola! Soy <strong>Profe Búho</strong> 🦉 y te ayudaré a practicar <b>sumas fáciles</b>.  
+    ¡Responde bien para ganar ⭐ estrellas!
+  </p>
+
+
+  <div class="progress-bar">
+    <div id="progress"></div>
+  </div>
+
+  
+  <div class="mascota">
+    <img id="mascota-img" src="{{ url_for('static', filename='imga/buho_feliz.png') }}" alt="Búho Profe">
+  </div>
+
+  <div id="actividad-card" class="ejercicio-card">
+    <h3 id="pregunta-actividad"></h3>
+    <input type="number" id="respuesta" placeholder="Escribe tu respuesta">
+    <button onclick="verificarActividad()">Comprobar ✅</button>
+    <p id="feedback-actividad"></p>
+  </div>
+
+ 
+  <div id="quiz-card" class="ejercicio-card" style="display:none;">
+    <h3 id="pregunta-quiz"></h3>
+    <div id="opciones" class="opciones"></div>
+    <p id="feedback-quiz"></p>
+  </div>
+
+ 
+  <div id="final-card" class="ejercicio-card" style="display:none;">
+    <h3 id="mensaje-final"></h3>
+    <button onclick="reiniciar('actividad')" class="btn-next">🔁 Repetir Actividad</button>
+    <button onclick="reiniciar('quiz')" class="btn-next">❓ Hacer Quiz</button>
+  </div>
+</section> -->
+
+<!-------SUAMR ------->
+<script>
+  let ejerciciosSUMA = [];
+  let indiceSUMA = 0;
+  let progresoSUMA = 0;
+  let modoSUMA = "actividad";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    generarEjercicios();
+    mostrarActividad();
+  });
+
+  function generarEjercicios() {
+    ejercicios = [];
+    for (let i = 0; i < 5; i++) {
+      let a = Math.floor(Math.random() * 10) + 1;
+      let b = Math.floor(Math.random() * 10) + 1;
+
+
+      if (a < b) [a, b] = [b, a];
+
+      let respuesta = a - b;
+      let opciones = [respuesta];
+
+      while (opciones.length < 3) {
+        let distractor = Math.floor(Math.random() * 10);
+        if (!opciones.includes(distractor)) {
+          opciones.push(distractor);
+        }
+      }
+
+      opciones.sort(() => Math.random() - 0.5);
+      ejercicios.push({ pregunta: `¿Cuánto es ${a} - ${b}?`, respuesta, opciones });
+    }
+  }
+
+  function mostrarActividad() {
+    document.getElementById("pregunta-actividad").innerText = ejercicios[indice].pregunta;
+    document.getElementById("respuesta").value = "";
+    document.getElementById("feedback-actividad").innerText = "";
+  }
+
+  function verificarActividad() {
+    const input = parseInt(document.getElementById("respuesta").value);
+    const feedback = document.getElementById("feedback-actividad");
+    const mascota = document.getElementById("mascota-img");
+
+    if (input === ejercicios[indice].respuesta) {
+      feedback.innerHTML = "🎉 ¡Correcto!";
+      feedback.style.color = "green";
+      mascota.src = "{{ url_for('static', filename='img/buho_feliz.png') }}";
+      progreso += 20;
+      document.getElementById("progress").style.width = progreso + "%";
+      setTimeout(() => siguienteActividad(), 1000);
+    } else {
+      feedback.innerHTML = "😢 Intenta otra vez";
+      feedback.style.color = "red";
+      mascota.src = "{{ url_for('static', filename='img/buho_triste.png') }}";
+    }
+  }
+
+  function siguienteActividad() {
+    indice++;
+    if (indice < ejercicios.length) {
+      mostrarActividad();
+    } else {
+      mostrarFinal("🎉 ¡Felicidades! Completaste la Actividad de Restas.");
+    }
+  }
+
+  function mostrarQuiz() {
+    const p = ejercicios[indice];
+    document.getElementById("pregunta-quiz").innerText = p.pregunta;
+    const contenedor = document.getElementById("opciones");
+    contenedor.innerHTML = "";
+
+    p.opciones.forEach(op => {
+      const boton = document.createElement("button");
+      boton.textContent = op;
+      boton.onclick = () => verificarQuiz(op, boton);
+      contenedor.appendChild(boton);
+    });
+
+    document.getElementById("feedback-quiz").innerText = "";
+  }
+
+  function verificarQuiz(valor, boton) {
+    const feedback = document.getElementById("feedback-quiz");
+    const mascota = document.getElementById("mascota-img");
+
+    if (valor === ejercicios[indice].respuesta) {
+      feedback.innerHTML = "🎉 ¡Correcto!";
+      feedback.style.color = "green";
+      mascota.src = "{{ url_for('static', filename='img/buho_feliz.png') }}";
+      progreso += 20;
+      document.getElementById("progress").style.width = progreso + "%";
+      setTimeout(() => siguienteQuiz(), 1000);
+    } else {
+      feedback.innerHTML = "😢 Intenta otra vez";
+      feedback.style.color = "red";
+      mascota.src = "{{ url_for('static', filename='img/buho_triste.png') }}";
+      boton.disabled = true;
+      boton.style.opacity = "0.5";
+    }
+  }
+
+  function siguienteQuiz() {
+    indice++;
+    if (indice < ejercicios.length) {
+      mostrarQuiz();
+    } else {
+      mostrarFinal("🎯 ¡Bien hecho! Terminaste el Quiz de Restas.");
+    }
+  }
+
+  function reiniciar(modoNuevo) {
+    generarEjercicios();
+    modo = modoNuevo;
+    indice = 0;
+    progreso = 0;
+    document.getElementById("progress").style.width = "0%";
+    document.getElementById("mascota-img").src = "{{ url_for('static', filename='img/buho_feliz.png') }}";
+    document.getElementById("final-card").style.display = "none";
+
+    if (modo === "actividad") {
+      document.getElementById("actividad-card").style.display = "block";
+      document.getElementById("quiz-card").style.display = "none";
+      mostrarActividad();
+    } else {
+      document.getElementById("actividad-card").style.display = "none";
+      document.getElementById("quiz-card").style.display = "block";
+      mostrarQuiz();
+    }
+  }
+
+  function mostrarFinal(mensaje) {
+    document.getElementById("actividad-card").style.display = "none";
+    document.getElementById("quiz-card").style.display = "none";
+    document.getElementById("final-card").style.display = "block";
+    document.getElementById("mensaje-final").innerText = mensaje;
+    document.getElementById("mascota-img").src = "{{ url_for('static', filename='img/buho_festejando.png') }}";
+  }
+</script>
+
+<!--------RESTAR--------->
+
+<script>
+  let ejerciciosRESTAR = [];
+  let indiceRESTAR = 0;
+  let progresoRESTAR = 0;
+  let modoRESTAR = "actividad";
+
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelector(".matematica").style.display = "none";
+  });
+
+  function mostrarActividades() {
+    <!-- document.querySelector(".materias").style.display = "none"; -->
+    document.querySelector(".btn-actividades").style.display = "none";
+    document.querySelector(".matematica").style.display = "block";
+    reiniciar("actividad");
+  }
+
+  function mostrarActividadesresta() {
+
+    document.querySelector(".btn-actividades").style.display = "none";
+    document.querySelector(".matematica").style.display = "block";
+    reiniciar("actividad");
+  }
+
+  function generarEjercicios() {
+    ejercicios = [];
+    for (let i = 0; i < 5; i++) {
+      let a = Math.floor(Math.random() * 10) + 1;
+      let b = Math.floor(Math.random() * 10) + 1;
+      let respuesta = a + b;
+
+
+      let opciones = [respuesta];
+      while (opciones.length < 3) {
+        let distractor = Math.floor(Math.random() * 20) + 1;
+        if (!opciones.includes(distractor)) {
+          opciones.push(distractor);
+        }
+      }
+      opciones.sort(() => Math.random() - 0.5);
+
+      ejercicios.push({ pregunta: `¿Cuánto es ${a} + ${b}?`, respuesta, opciones });
+    }
+  }
+
+  function reiniciar(nuevoModo) {
+    generarEjercicios(); // eso son como general ejercicon cada vez que entre o hacerlo de nuevo 
+    modo = nuevoModo;
+    indice = 0;
+    progreso = 0;
+    document.getElementById("progress").style.width = "0%";
+    document.getElementById("mascota-img").src = "{{ url_for('static', filename='img/buho_feliz.png') }}";
+    document.getElementById("final-card").style.display = "none";
+
+    if (modo === "actividad") {
+      document.getElementById("actividad-card").style.display = "block";
+      document.getElementById("quiz-card").style.display = "none";
+      mostrarActividad();
+    } else {
+      document.getElementById("actividad-card").style.display = "none";
+      document.getElementById("quiz-card").style.display = "block";
+      mostrarQuiz();
+    }
+  }
+
+
+  function mostrarActividad() {
+    document.getElementById("pregunta-actividad").innerText = ejercicios[indice].pregunta;
+    document.getElementById("respuesta").value = "";
+    document.getElementById("feedback-actividad").innerText = "";
+  }
+
+  function verificarActividad() {
+    const input = document.getElementById("respuesta").value;
+    const feedback = document.getElementById("feedback-actividad");
+    const mascota = document.getElementById("mascota-img");
+
+    if (parseInt(input) === ejercicios[indice].respuesta) {
+      feedback.innerHTML = "🎉 ¡Correcto!";
+      feedback.style.color = "green";
+      mascota.src = "{{ url_for('static', filename='img/buho_feliz.png') }}";
+      progreso += 20;
+      document.getElementById("progress").style.width = progreso + "%";
+      setTimeout(() => siguienteActividad(), 1000);
+    } else {
+      feedback.innerHTML = "😢 Intenta otra vez";
+      feedback.style.color = "red";
+      mascota.src = "{{ url_for('static', filename='img/buho_triste.png') }}";
+    }
+  }
+
+  function siguienteActividad() {
+    indice++;
+    if (indice < ejercicios.length) {
+      mostrarActividad();
+    } else {
+      mostrarFinal("🎉 ¡Felicidades! Completaste la Actividad.");
+    }
+  }
+
+  function mostrarQuiz() {
+    const p = ejercicios[indice];
+    document.getElementById("pregunta-quiz").innerText = p.pregunta;
+    const contenedor = document.getElementById("opciones");
+    contenedor.innerHTML = "";
+
+    p.opciones.forEach(op => {
+      const boton = document.createElement("button");
+      boton.textContent = op;
+      boton.onclick = () => verificarQuiz(op, boton);
+      contenedor.appendChild(boton);
+    });
+
+    document.getElementById("feedback-quiz").innerText = "";
+  }
+
+  function verificarQuiz(valor, boton) {
+    const feedback = document.getElementById("feedback-quiz");
+    const mascota = document.getElementById("mascota-img");
+
+    if (valor === ejercicios[indice].respuesta) {
+      feedback.innerHTML = "🎉 ¡Correcto!";
+      feedback.style.color = "green";
+      mascota.src = "{{ url_for('static', filename='img/buho_feliz.png') }}";
+      progreso += 20;
+      document.getElementById("progress").style.width = progreso + "%";
+      setTimeout(() => siguienteQuiz(), 1000);
+    } else {
+      feedback.innerHTML = "😢 Intenta otra vez";
+      feedback.style.color = "red";
+      mascota.src = "{{ url_for('static', filename='img/buho_triste.png') }}";
+      boton.disabled = true;
+      boton.style.opacity = "0.5";
+    }
+  }
+
+  function siguienteQuiz() {
+    indice++;
+    if (indice < ejercicios.length) {
+      mostrarQuiz();
+    } else {
+      mostrarFinal("🎯 ¡Bien hecho! Terminaste el Quiz.");
+    }
+  }
+  function mostrarFinal(mensaje) {
+    document.getElementById("actividad-card").style.display = "none";
+    document.getElementById("quiz-card").style.display = "none";
+    document.getElementById("final-card").style.display = "block";
+    document.getElementById("mensaje-final").innerText = mensaje;
+    document.getElementById("mascota-img").src = "{{ url_for('static', filename='img/buho_festejando.png') }}";
+  }
+
+</script>
+{% endblock %}

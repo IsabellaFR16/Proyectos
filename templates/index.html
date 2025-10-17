@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-overlay">
+    <h1>Bienvenidos a <span class="resaltado">AprendiKids</span></h1>
+    <p>Aprender nunca fue tan divertido 🚀</p>
+    <a href="{{ url_for('progreso') }}" class="btn-hero">Comenzar mi proceso</a>
+  </div>
+</section>
+
+<!-- Materias Section -->
+<section class="materias">
+  <h2 class="titulo">Nuestras Materias</h2>
+  <div class="materias-grid">
+    <a href="{{ url_for('materia', materia='matematicas') }}">
+      <div class="card mate">
+        <img src="{{ url_for('static', filename='img/matematicas.jpeg') }}" alt="Matemática">
+        <h3>Matemática</h3>
+        <p>Aprende a resolver problemas y divertirte con los números.</p>
+      </div>
+    </a>
+    <a href="{{url_for('materia', materia='español')}}">
+      <div class="card esp">
+        <img src="{{ url_for('static', filename='img/espanol.png.jpeg') }}" alt="Español">
+        <h3>Español</h3>
+        <p>Mejora tu escritura, lectura y comprensión.</p>
+      </div>
+    </a>
+    <a href="{{url_for('materia', materia='ingles')}}">
+    <div class="card ing">
+      <img src="{{ url_for('static', filename='img/ingles.png.jpeg') }}" alt="Inglés">
+      <h3>Inglés</h3>
+      <p>Practica vocabulario y juegos para aprender inglés.</p>
+    </div>
+    </a>
+    <a href="{{url_for('materia', materia='sociales')}}">
+    <div class="card soc">
+      <img src="{{ url_for('static', filename='img/sociales.jpeg') }}" alt="Sociales">
+      <h3>Sociales</h3>
+      <p>Explora el mundo y su historia de forma divertida.</p>
+    </div>
+    </a>
+
+    <a href="{{url_for('materia', materia='naturales')}}">
+    <div class="card nat">
+      <img src="{{ url_for('static', filename='img/naturales.png.jpeg') }}" alt="Naturales">
+      <h3>Naturales</h3>
+      <p>Descubre la ciencia y la naturaleza jugando.</p>
+    </div>
+    </a>
+
+    <a href="{{url_for('materia', materia='otros')}}">
+    <div class="card otros">
+      <img src="{{ url_for('static', filename='img/otros.png.jpeg') }}" alt="Otros">
+      <h3>Otros</h3>
+      <p>¡Muchos juegos y actividades adicionales!</p>
+    </div>
+    </a>
+
+  </div>
+</section>
+{% endblock %}

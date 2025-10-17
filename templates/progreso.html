@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="progreso-section">
+  <div class="progreso-container">
+    <div class="progreso-texto">
+      <h2>Guarda tu Proceso</h2>
+      <p>
+        Ingresa tu correo electrónico para que puedas guardar tu avance en la
+        plataforma AprendiKids. Así podrás continuar desde donde dejaste la
+        próxima vez que entres.
+      </p>
+
+      <form action="{{ url_for('progreso') }}" method="post">
+        <input type="email" name="email" placeholder="Tu correo electrónico" required />
+        <textarea name="comentario" placeholder="Escribe un comentario opcional..."></textarea>
+        <button type="submit">Guardar Proceso</button>
+      </form>
+    </div>
+    <div class="contact-image">
+      <img src="{{ url_for('static', filename='img/progreso.png') }}" alt="Contacto AprendiKids">
+    </div>
+  </div>
+</section>
+{% endblock %}

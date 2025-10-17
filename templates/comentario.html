@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>💬 Comentarios</h2>
+
+<!-- Formulario -->
+<form id="comentario-form" action="{{ url_for('comentario') }}" method="post">
+    <input type="text" name="nombre" placeholder="Tu nombre"><br>
+    <textarea name="texto" rows="3" placeholder="Escribe tu comentario..." required></textarea><br>
+    <button type="submit">📩 Publicar</button>
+</form>
+
+<hr>
+
+<!-- Lista de comentarios -->
+{% for c in comentarios %}
+<div class="comentario-card">
+    <div class="comentario-header">
+        <strong>{{ c.nombre or "Anónimo" }}</strong>
+        <span class="comentario-fecha">{{ c.fecha }}</span>
+    </div>
+    <p class="comentario-texto">{{ c.texto }}</p>
+
+    <div class="comentario-actions">
+        <form action="{{ url_for('like', id=c.id) }}" method="post">
+            <button type="submit">👍 {{ c.likes }}</button>
+        </form>
+        <button onclick="mostrarRespuesta('{{ c.id }}')">💬 Responder</button>
+    </div>
+
+    <!-- Responder -->
+    <form id="respuesta-{{ c.id }}" action="{{ url_for('comentario') }}" method="post" style="display:none; margin-top:10px;">
+        <input type="hidden" name="respuesta_a" value="{{ c.id }}">
+        <input type="text" name="nombre" placeholder="Tu nombre"><br>
+        <textarea name="texto" rows="2" placeholder="Escribe tu respuesta..." required></textarea><br>
+        <button type="submit">📩 Enviar</button>
+    </form>
+
+    <!-- Respuestas -->
+    {% if respuestas_dict.get(c.id) %}
+        {% for r in respuestas_dict[c.id] %}
+        <div class="respuesta">
+            <div class="comentario-header">
+                <strong>{{ r[1] or "Anónimo" }}</strong>
+                <span class="comentario-fecha">{{ r[4] }}</span>
+            </div>
+            <p class="comentario-texto">{{ r[2] }}</p>
+        </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endfor %}
+
+<!-- El script va fuera del for -->
+<script>
+function mostrarRespuesta(id) {
+    let form = document.getElementById("respuesta-" + id);
+    form.style.display = form.style.display === "none" ? "block" : "none";
+}
+</script>
+
+{% endblock %}

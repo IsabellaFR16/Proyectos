@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>📋 Lista de usuarios registrados</h2>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Correo</th>
+                <th>Fecha de Registro</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for email, fecha in usuarios %}
+            <tr>
+                <td>{{ email }}</td>
+                <td>{{ fecha }}</td>
+                <td>
+                    <form action="{{ url_for('delete_user', email=email) }}" method="post" style="display:inline;">
+                        <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar este usuario?');">
+                            🗑️ Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p><a href="{{ url_for('admin_comentarios') }}">👉 Administrar comentarios</a></p>
+
+{% endblock %}
+

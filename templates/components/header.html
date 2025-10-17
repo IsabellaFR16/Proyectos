@@ -1,0 +1,20 @@
+<header>
+    <nav>
+        <div class="logo">
+            <span>AprendiKids</span>
+        </div>
+
+        <!-- Botón hamburguesa para móviles -->
+        <div class="menu-toggle" id="menu-toggle">
+            ☰
+        </div>
+
+        <ul id="nav-links">
+            <li><a href="{{ url_for('home') }}">Inicio</a></li>
+            <li><a href="{{ url_for('acerca') }}">Acerca de esta página</a></li>
+            <li><a href="{{ url_for('comentario') }}">Comentarios o Recomendaciones</a></li>
+            <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+            <li><a href="{{ url_for('progreso') }}">Inicia Sesión</a></li>
+        </ul>
+    </nav>
+</header>

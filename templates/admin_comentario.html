@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <h2>💬 Administración de Comentarios</h2>
+  <table border="1" cellpadding="10" cellspacing="0" style="width:100%; text-align:left;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Comentario</th>
+        <th>Likes</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for id, nombre, texto, likes, fecha in comentarios %}
+      <tr>
+        <td>{{ id }}</td>
+        <td>{{ nombre }}</td>
+        <td>{{ texto }}</td>
+        <td>{{ likes }}</td>
+        <td>{{ fecha }}</td>
+        <td>
+          <form action="{{ url_for('delete_comentario', id=id) }}" method="post" style="display:inline;">
+            <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar este comentario?');">
+              🗑️ Eliminar
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
